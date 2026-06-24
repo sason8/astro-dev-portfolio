@@ -1,0 +1,227 @@
+---
+const projects = [
+  { title: "GraphQL API", desc: "E-commerce backend with Apollo Server", tech: "Node.js · GraphQL", color: "#E10098" },
+  { title: "URL Shortener", desc: "Lightning-fast microservice for link shortening", tech: "Go · Gin", color: "#00ADD8" },
+  { title: "Habit Tracker", desc: "Reactive habit tracking with progress ring", tech: "Svelte 5", color: "#FF3E00" },
+  { title: "JSON Parser", desc: "Blazing-fast CLI for querying JSON files", tech: "Rust · serde", color: "#DEA584" },
+  { title: "DevOps Toolkit", desc: "Production-ready Docker infrastructure", tech: "Docker · Nginx", color: "#2496ED" },
+  { title: "Pomodoro Timer", desc: "Native desktop app with animated UI", tech: "Electron", color: "#47848F" },
+];
+
+const skills = ["TypeScript", "Python", "Go", "Rust", "React", "Vue", "Svelte", "Next.js", "Django", "Docker", "GraphQL", "PostgreSQL"];
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full-stack developer portfolio built with Astro" />
+  <title>Dev Portfolio | Astro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #050a14;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #818cf8;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+
+    .badge::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #64748b;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .skill {
+      padding: 6px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.85rem;
+      color: #94a3b8;
+      transition: all 0.3s;
+    }
+
+    .skill:hover {
+      border-color: #818cf8;
+      color: #c4b5fd;
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    /* Projects */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 2rem 6rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    h2::before {
+      content: '';
+      width: 40px;
+      height: 2px;
+      background: #334155;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      padding: 2rem;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .card:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+    }
+
+    .card-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #f1f5f9;
+    }
+
+    .card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .card .tech {
+      font-size: 0.8rem;
+      color: #475569;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #334155;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="badge">Open to work</div>
+    <h1>Full-Stack<br/><span class="gradient">Developer</span></h1>
+    <p class="subtitle">
+      I build performant web applications, backend APIs, CLI tools, and cloud infrastructure.
+      Passionate about clean code, modern tooling, and shipping fast.
+    </p>
+    <div class="skills">
+      {skills.map(s => <span class="skill">{s}</span>)}
+    </div>
+  </div>
+
+  <section>
+    <h2>Featured Projects</h2>
+    <div class="grid">
+      {projects.map(p => (
+        <div class="card">
+          <span class="card-dot" style={`background: ${p.color}`}></span>
+          <h3>{p.title}</h3>
+          <p>{p.desc}</p>
+          <span class="tech">{p.tech}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <footer>
+    &copy; {new Date().getFullYear()} &mdash; Built with Astro. Zero JavaScript shipped to the browser.
+  </footer>
+</body>
+</html>
